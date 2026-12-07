@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Muhammad Bilal Weds Afrah Noor - Wedding Invitation</title>
+    
+    <!-- Google Fonts: Authentic Connected Arabic Calligraphy (Amiri & Scheherazade New) + Crisp Legible Royal Serif (Playfair Display & Cinzel) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =========================================
+           ROOT DESIGN TOKENS & BASE STYLES
+           ========================================= */
+        :root {
+            --emerald-deep: #02241d;
+            --emerald-royal: #064e3b;
+            --gold-bright: #fef08a;
+            --gold-metallic: #d4af37;
+            --gold-antique: #996515;
+            --ivory-cream: #fcf9f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #063b2e 0%, #021c16 100%);
+            font-family: 'Cormorant Garamond', serif;
+            user-select: none;
+        }
+
+        /* =========================================
+           TYPOGRAPHY & CONNECTED ARABIC CALLIGRAPHY
+           ========================================= */
+        /* Crisp, High-Legibility Royal Serif for Couple Names */
+        .font-couple-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .font-royal {
+            font-family: 'Cinzel Decorative', serif;
+        }
+        .font-serif-clean {
+            font-family: 'Cinzel', serif;
+        }
+        .font-elegant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Authentic Arabic Calligraphy - Zero broken glyphs */
+        .arabic-calligraphy {
+            font-family: 'Amiri', 'Scheherazade New', serif;
+            font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            letter-spacing: 0 !important;
+        }
+
+        /* Compact, Tightly-Spaced InshaAllah Styling */
+        .inshaallah-compact {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            word-spacing: -2px;
+            letter-spacing: 0 !important;
+            line-height: 1.35;
+            display: inline-block;
+        }
+
+        /* Metallic Gold Foil Shimmer for Couple Names */
+        .gold-foil-text {
+            background: linear-gradient(
+                135deg,
+                #7a4906 0%,
+                #c59b27 25%,
+                #ebd173 50%,
+                #c59b27 75%,
+                #7a4906 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerGold 5s linear infinite;
+            filter: drop-shadow(0px 1px 0.5px rgba(0, 0, 0, 0.14));
+        }
+
+        /* Solid Metallic Gold Style for Arabic Calligraphy */
+        .arabic-gold-style {
+            color: #94630f;
+            text-shadow: 0 1px 0 rgba(255, 244, 184, 0.95), 0 1px 4px rgba(153, 101, 21, 0.2);
+        }
+
+        @keyframes shimmerGold {
+            to { background-position: 200% center; }
+        }
+
+        /* =========================================
+           INNER ROYAL IVORY PAPER & ORNATE BORDERS
+           ========================================= */
+        .royal-paper {
+            background-color: var(--ivory-cream);
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.11) 1px, transparent 0),
+                radial-gradient(rgba(6, 78, 59, 0.04) 1px, #fcf9f2 0);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+            box-shadow: 
+                0 28px 65px -12px rgba(0, 0, 0, 0.82),
+                inset 0 0 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .royal-frame {
+            border: 2px solid #d4af37;
+            position: relative;
+        }
+
+        .royal-frame::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            pointer-events: none;
+            border-radius: 0.55rem;
+        }
+
+        /* =========================================
+           FRONT CURTAINS / ROYAL GATES OVERLAY
+           ========================================= */
+        #gates-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            perspective: 1800px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .gate-door {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(145deg, #064e3b 0%, #022c22 55%, #03261f 100%);
+            transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Velvet Curtain Drape Texture */
+        .gate-door::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.25) 0px,
+                rgba(255, 255, 255, 0.035) 26px,
+                rgba(0, 0, 0, 0.28) 52px
+            );
+            pointer-events: none;
+        }
+
+        /* Gold Filigree Pattern Overlay */
+        .gate-filigree {
+            position: absolute;
+            inset: 0;
+            opacity: 0.14;
+            background-image: radial-gradient(#fef08a 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            pointer-events: none;
+        }
+
+        #left-gate {
+            transform-origin: left center;
+            border-right: 3px solid #d4af37;
+            justify-content: flex-end;
+        }
+
+        #right-gate {
+            transform-origin: right center;
+            border-left: 3px solid #d4af37;
+            justify-content: flex-start;
+        }
+
+        /* Opened State */
+        #gates-overlay.opened #left-gate {
+            transform: rotateY(-108deg) translateX(-20%);
+        }
+        #gates-overlay.opened #right-gate {
+            transform: rotateY(108deg) translateX(20%);
+        }
+        #gates-overlay.opened #wax-seal-container,
+        #gates-overlay.opened .birds-layer {
+            opacity: 0;
+            transform: scale(0.75);
+            pointer-events: none;
+        }
+
+        /* Center Royal Wax Seal Button */
+        #wax-seal-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.6s ease;
+        }
+
+        .wax-seal {
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fef08a, #d4af37 45%, #854d0e 95%);
+            box-shadow: 
+                0 12px 35px rgba(0, 0, 0, 0.8),
+                inset 0 0 18px rgba(255, 255, 255, 0.7),
+                0 0 0 6px rgba(212, 175, 55, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulseSeal 2.2s infinite ease-in-out;
+        }
+
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1.5px dashed #4a2d05;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 0 6px rgba(212, 175, 55, 0.25);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 16px 45px rgba(212, 175, 55, 0.55), 0 0 0 16px rgba(212, 175, 55, 0.12);
+            }
+        }
+
+        /* Flying Golden Birds Animation */
+        .bird-fly-1 { animation: flyAcross1 14s linear infinite; }
+        .bird-fly-2 { animation: flyAcross2 18s linear infinite; }
+        .wing-flap {
+            transform-origin: center;
+            animation: flap 0.42s ease-in-out infinite alternate;
+        }
+
+        @keyframes flap {
+            from { transform: scaleY(1); }
+            to { transform: scaleY(0.32); }
+        }
+
+        @keyframes flyAcross1 {
+            0% { transform: translate(-15vw, 16vh) scale(0.8); opacity: 0; }
+            15% { opacity: 0.95; }
+            50% { transform: translate(50vw, 9vh) scale(1); }
+            85% { opacity: 0.95; }
+            100% { transform: translate(115vw, 15vh) scale(0.85); opacity: 0; }
+        }
+
+        @keyframes flyAcross2 {
+            0% { transform: translate(115vw, 74vh) scaleX(-1) scale(0.75); opacity: 0; }
+            15% { opacity: 0.9; }
+            50% { transform: translate(45vw, 66vh) scaleX(-1) scale(0.95); }
+            85% { opacity: 0.9; }
+            100% { transform: translate(-15vw, 72vh) scaleX(-1) scale(0.8); opacity: 0; }
+        }
+
+        /* Inner Card Reveal Entrance */
+        #card-wrapper {
+            opacity: 0;
+            transform: scale(0.92) translateY(22px);
+            transition: all 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+        }
+        #card-wrapper.revealed {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Interactive Scratch Heart Box */
+        .heart-scratch-box {
+            position: relative;
+            width: 256px;
+            height: 228px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            cursor: grab;
+            touch-action: none;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            filter: drop-shadow(0 8px 18px rgba(153, 101, 21, 0.38));
+        }
+
+        #scratch-canvas:active { cursor: grabbing; }
+        #scratch-canvas.faded-out {
+            opacity: 0;
+            transform: scale(1.12);
+            pointer-events: none;
+        }
+
+        /* Falling Petals Canvas */
+        #petals-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        .float-slow { animation: floatSlow 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-6">
+
+    <!-- Falling Gold & Rose Petals Canvas -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- ==========================================================
+         1. ROYAL CURTAINS / GATES COVER SCREEN
+         ========================================================== -->
+    <div id="gates-overlay" onclick="openWeddingGates()" role="button" aria-label="Tap to Open Wedding Invitation">
+        
+        <!-- Flying Golden Birds Layer -->
+        <div class="birds-layer fixed inset-0 pointer-events-none z-50 overflow-hidden">
+            <!-- Golden Dove 1 -->
+            <div class="bird-fly-1 absolute top-0 left-0">
+                <svg width="50" height="38" viewBox="0 0 64 48" fill="none">
+                    <path class="wing-flap" d="M30 24C22 10 8 6 2 10C10 16 18 22 26 26Z" fill="#fef08a" opacity="0.92"/>
+                    <path d="M18 28C28 24 42 22 56 26C48 30 38 34 24 32L12 38L18 28Z" fill="#d4af37"/>
+                    <path d="M56 26L62 25L57 28Z" fill="#fef08a"/>
+                </svg>
+            </div>
+            <!-- Golden Dove 2 -->
+            <div class="bird-fly-2 absolute top-0 left-0">
+                <svg width="44" height="34" viewBox="0 0 64 48" fill="none">
+                    <path class="wing-flap" d="M30 24C22 10 8 6 2 10C10 16 18 22 26 26Z" fill="#fef08a" opacity="0.92"/>
+                    <path d="M18 28C28 24 42 22 56 26C48 30 38 34 24 32L12 38L18 28Z" fill="#d4af37"/>
+                    <path d="M56 26L62 25L57 28Z" fill="#fef08a"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- LEFT CURTAIN / DOOR -->
+        <div id="left-gate" class="gate-door">
+            <div class="gate-filigree"></div>
+            <!-- Top-Left Floral SVG Corner -->
+            <svg class="absolute top-0 left-0 w-36 h-36 sm:w-56 sm:h-56 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                <path d="M0 0 C60 10, 90 40, 110 90 C70 85, 35 60, 0 0 Z" fill="url(#goldGrad)" opacity="0.35"/>
+                <path d="M10 10 Q80 15 140 80 M10 10 Q15 80 80 140" stroke="#d4af37" stroke-width="2" fill="none"/>
+                <circle cx="45" cy="45" r="14" stroke="#fef08a" stroke-width="1.5" fill="#064e3b"/>
+                <circle cx="45" cy="45" r="6" fill="#d4af37"/>
+                <circle cx="85" cy="30" r="8" fill="#d4af37" opacity="0.8"/>
+                <circle cx="30" cy="85" r="8" fill="#d4af37" opacity="0.8"/>
+                <path d="M95 55 C110 45, 125 55, 115 70 C105 80, 90 65, 95 55 Z" fill="#fef08a" opacity="0.7"/>
+                <path d="M55 95 C45 110, 55 125, 70 115 C80 105, 65 90, 55 95 Z" fill="#fef08a" opacity="0.7"/>
+                <defs>
+                    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="100%" stop-color="#996515"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- Bottom-Left Floral SVG Corner -->
+            <svg class="absolute bottom-0 left-0 w-36 h-36 sm:w-56 sm:h-56 pointer-events-none transform -scale-y-100" viewBox="0 0 200 200" fill="none">
+                <path d="M0 0 C60 10, 90 40, 110 90 C70 85, 35 60, 0 0 Z" fill="url(#goldGrad)" opacity="0.35"/>
+                <path d="M10 10 Q80 15 140 80 M10 10 Q15 80 80 140" stroke="#d4af37" stroke-width="2" fill="none"/>
+                <circle cx="45" cy="45" r="14" stroke="#fef08a" stroke-width="1.5" fill="#064e3b"/>
+                <circle cx="45" cy="45" r="6" fill="#d4af37"/>
+            </svg>
+
+            <!-- Decorative Arch Trim -->
+            <div class="h-[88%] w-4 sm:w-6 border-y-2 border-l-2 border-amber-400/55 rounded-l-full mr-1"></div>
+        </div>
+
+        <!-- RIGHT CURTAIN / DOOR -->
+        <div id="right-gate" class="gate-door">
+            <div class="gate-filigree"></div>
+            <!-- Top-Right Floral SVG Corner -->
+            <svg class="absolute top-0 right-0 w-36 h-36 sm:w-56 sm:h-56 pointer-events-none transform -scale-x-100" viewBox="0 0 200 200" fill="none">
+                <path d="M0 0 C60 10, 90 40, 110 90 C70 85, 35 60, 0 0 Z" fill="url(#goldGrad)" opacity="0.35"/>
+                <path d="M10 10 Q80 15 140 80 M10 10 Q15 80 80 140" stroke="#d4af37" stroke-width="2" fill="none"/>
+                <circle cx="45" cy="45" r="14" stroke="#fef08a" stroke-width="1.5" fill="#064e3b"/>
+                <circle cx="45" cy="45" r="6" fill="#d4af37"/>
+                <circle cx="85" cy="30" r="8" fill="#d4af37" opacity="0.8"/>
+                <circle cx="30" cy="85" r="8" fill="#d4af37" opacity="0.8"/>
+                <path d="M95 55 C110 45, 125 55, 115 70 C105 80, 90 65, 95 55 Z" fill="#fef08a" opacity="0.7"/>
+                <path d="M55 95 C45 110, 55 125, 70 115 C80 105, 65 90, 55 95 Z" fill="#fef08a" opacity="0.7"/>
+            </svg>
+
+            <!-- Bottom-Right Floral SVG Corner -->
+            <svg class="absolute bottom-0 right-0 w-36 h-36 sm:w-56 sm:h-56 pointer-events-none transform scale-x-[-1] scale-y-[-1]" viewBox="0 0 200 200" fill="none">
+                <path d="M0 0 C60 10, 90 40, 110 90 C70 85, 35 60, 0 0 Z" fill="url(#goldGrad)" opacity="0.35"/>
+                <path d="M10 10 Q80 15 140 80 M10 10 Q15 80 80 140" stroke="#d4af37" stroke-width="2" fill="none"/>
+                <circle cx="45" cy="45" r="14" stroke="#fef08a" stroke-width="1.5" fill="#064e3b"/>
+                <circle cx="45" cy="45" r="6" fill="#d4af37"/>
+            </svg>
+
+            <!-- Decorative Arch Trim -->
+            <div class="h-[88%] w-4 sm:w-6 border-y-2 border-r-2 border-amber-400/55 rounded-r-full ml-1"></div>
+        </div>
+
+        <!-- CENTRAL ROYAL WAX SEAL BUTTON -->
+        <div id="wax-seal-container">
+            <div class="mb-4 text-center px-4">
+                <p class="font-serif-clean text-amber-200/95 text-xs sm:text-sm tracking-[0.3em] uppercase drop-shadow">
+                    Wedding Invitation
+                </p>
+            </div>
+            
+            <div class="wax-seal">
+                <span class="font-royal font-bold text-[#3b2304] text-xl tracking-wider">B &amp; A</span>
+                <span class="font-serif-clean font-bold text-[#291702] text-[10px] uppercase tracking-widest mt-0.5">Tap to Open</span>
+            </div>
+
+            <div class="mt-4 flex items-center gap-2 text-amber-200/90 text-xs tracking-widest animate-bounce font-serif-clean">
+                <span>✨ Tap Seal to Open ✨</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         2. INNER LUXURY WEDDING CARD
+         ========================================================== -->
+    <main id="card-wrapper" class="w-full max-w-md mx-auto my-auto relative z-10">
+        <div class="royal-paper rounded-2xl p-3 sm:p-4">
+            <div class="royal-frame rounded-xl px-5 py-7 sm:px-8 sm:py-9 text-center relative overflow-hidden">
+
+                <!-- Subtle Floral Watermark in Background -->
+                <svg class="absolute inset-0 m-auto w-72 h-72 text-amber-500/[0.06] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                    <path d="M100 15 C115 55, 145 85, 185 100 C145 115, 115 145, 100 185 C85 145, 55 115, 15 100 C55 85, 85 55, 100 15 Z"/>
+                    <circle cx="100" cy="100" r="35" fill="none" stroke="currentColor" stroke-width="4"/>
+                </svg>
+
+                <!-- Ornate Gold Corner Filigree -->
+                <svg class="absolute top-2 left-2 w-16 h-16 text-amber-600/45 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                    <path d="M5 5 Q50 5 85 45 M5 5 Q5 50 45 85" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="22" cy="22" r="5" fill="currentColor"/>
+                    <path d="M35 12 C45 8, 50 18, 40 22 Z" fill="currentColor"/>
+                    <path d="M12 35 C8 45, 18 50, 22 40 Z" fill="currentColor"/>
+                </svg>
+                <svg class="absolute top-2 right-2 w-16 h-16 text-amber-600/45 pointer-events-none transform -scale-x-100" viewBox="0 0 100 100" fill="none">
+                    <path d="M5 5 Q50 5 85 45 M5 5 Q5 50 45 85" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="22" cy="22" r="5" fill="currentColor"/>
+                    <path d="M35 12 C45 8, 50 18, 40 22 Z" fill="currentColor"/>
+                    <path d="M12 35 C8 45, 18 50, 22 40 Z" fill="currentColor"/>
+                </svg>
+
+                <!-- TOP: BISMILLAH IN CONNECTED ARABIC CALLIGRAPHY -->
+                <div class="mb-2">
+                    <p class="arabic-calligraphy arabic-gold-style text-2xl sm:text-[1.75rem] font-bold" dir="rtl" lang="ar">
+                        بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+                    </p>
+                </div>
+
+                <!-- HOST INVITATION HEADER -->
+                <div class="mt-2 mb-3">
+                    <p class="font-royal text-sm sm:text-base text-emerald-950 font-bold tracking-wide">
+                        Mr. &amp; Mrs. Shehzad Aslam
+                    </p>
+                    <p class="font-elegant text-base sm:text-lg text-stone-700 italic mt-0.5 leading-snug">
+                        cordially invite you to the wedding ceremony of their beloved son
+                    </p>
+                </div>
+
+                <!-- Decorative Gold Divider -->
+                <div class="flex items-center justify-center gap-2 my-3">
+                    <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-amber-600"></span>
+                    <span class="text-amber-600 text-xs">✦</span>
+                    <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-amber-600"></span>
+                </div>
+
+                <!-- COUPLE NAMES SECTION: CRISP, HIGHLY LEGIBLE ROYAL SERIF -->
+                <div class="my-3 float-slow">
+                    <!-- Groom Name -->
+                    <h1 class="font-couple-serif font-bold text-3xl sm:text-[2.15rem] gold-foil-text tracking-wide leading-snug">
+                        Muhammad Bilal
+                    </h1>
+
+                    <!-- Weds Italic Divider -->
+                    <div class="my-1.5 flex items-center justify-center gap-3">
+                        <span class="h-[1px] w-8 bg-amber-500/60"></span>
+                        <span class="font-couple-serif italic text-base sm:text-lg text-emerald-900 font-medium tracking-wider">
+                            Weds
+                        </span>
+                        <span class="h-[1px] w-8 bg-amber-500/60"></span>
+                    </div>
+
+                    <!-- Bride Name (Crystal-Clear Legible Playfair Display Serif) -->
+                    <h2 class="font-couple-serif font-bold text-3xl sm:text-[2.15rem] gold-foil-text tracking-wide leading-snug">
+                        Afrah Noor
+                    </h2>
+
+                    <!-- COMPACT, TIGHTLY-SPACED ARABIC IN SHA ALLAH -->
+                    <div class="mt-2 flex items-center justify-center gap-2.5">
+                        <span class="h-[1px] w-8 bg-gradient-to-r from-transparent to-amber-500/80"></span>
+                        <p class="arabic-calligraphy inshaallah-compact arabic-gold-style font-bold" dir="rtl" lang="ar">
+                            إِنْ شَاءَ اللّٰهُ
+                        </p>
+                        <span class="h-[1px] w-8 bg-gradient-to-l from-transparent to-amber-500/80"></span>
+                    </div>
+                </div>
+
+                <!-- HIGHLIGHTED WEDDING DATE -->
+                <div class="my-4 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-amber-400/75 shadow-md">
+                    <p class="font-serif-clean text-[10px] uppercase tracking-[0.25em] text-amber-200/85">
+                        Save The Date
+                    </p>
+                    <p class="font-royal font-bold text-lg sm:text-xl text-amber-300 tracking-wide mt-0.5">
+                        9th January 2027
+                    </p>
+                </div>
+
+                <!-- ==========================================================
+                     3. INTERACTIVE SCRATCH-TO-REVEAL HEART (VENUE & TIME)
+                     ========================================================== -->
+                <div class="mt-4 pt-1">
+                    <p id="scratch-instruction" class="font-serif-clean text-[11px] uppercase tracking-[0.16em] text-emerald-900 font-semibold mb-2 animate-pulse">
+                        ✨ Scratch the heart to reveal Venue &amp; Time ✨
+                    </p>
+
+                    <div class="heart-scratch-box">
+                        <!-- Hidden Revealed Content Underneath the Scratch Heart -->
+                        <div id="revealed-details" class="w-full h-full flex flex-col items-center justify-center px-4 text-center rounded-2xl bg-amber-50/95 border border-amber-400/75 shadow-inner">
+                            <span class="font-serif-clean text-[10px] uppercase tracking-[0.22em] text-amber-700 font-bold">
+                                Venue
+                            </span>
+                            <h3 class="font-royal font-bold text-lg sm:text-xl text-emerald-950 mt-0.5 leading-snug">
+                                Victoria Marquee
+                            </h3>
+                            
+                            <div class="w-16 h-[1px] bg-amber-400 my-2"></div>
+                            
+                            <span class="font-serif-clean text-[10px] uppercase tracking-[0.22em] text-amber-700 font-bold">
+                                Time
+                            </span>
+                            <p class="font-serif-clean font-bold text-sm sm:text-base text-emerald-900 mt-0.5">
+                                7:00 PM Onwards
+                            </p>
+                        </div>
+
+                        <!-- Interactive Metallic Gold Heart Canvas -->
+                        <canvas id="scratch-canvas" width="256" height="228"></canvas>
+                    </div>
+                </div>
+
+                <!-- BOTTOM RIGHT FOOTER: LOOKING FORWARD -->
+                <div class="mt-6 pt-3 border-t border-amber-500/30 flex justify-end text-right">
+                    <div>
+                        <p class="font-serif-clean text-[10px] uppercase tracking-[0.2em] text-amber-800 font-semibold">
+                            Looking Forward:
+                        </p>
+                        <p class="font-royal text-xs sm:text-sm font-bold text-emerald-950 mt-0.5">
+                            All Family Members
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================
+         JAVASCRIPT FOR CURTAIN GATES, PETALS & HEART SCRATCH CARD
+         ========================================================== -->
+    <script>
+        let isOpened = false;
+
+        // 1. Open Royal Doors / Curtains Animation
+        function openWeddingGates() {
+            if (isOpened) return;
+            isOpened = true;
+
+            const gates = document.getElementById('gates-overlay');
+            const cardWrapper = document.getElementById('card-wrapper');
+
+            gates.classList.add('opened');
+            cardWrapper.classList.add('revealed');
+
+            // Celebratory burst of golden & rose petals
+            spawnCelebrationPetals();
+
+            setTimeout(() => {
+                gates.style.display = 'none';
+            }, 1850);
+        }
+
+        // 2. Interactive Scratch-to-Reveal Heart Canvas
+        const scratchCanvas = document.getElementById('scratch-canvas');
+        const sCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+        let isDrawing = false;
+        let isRevealed = false;
+
+        function drawHeartPath(ctx, cx, cy, width, height) {
+            ctx.beginPath();
+            const topCurveHeight = height * 0.3;
+            ctx.moveTo(cx, cy + topCurveHeight);
+            ctx.bezierCurveTo(cx, cy, cx - width / 2, cy, cx - width / 2, cy + topCurveHeight);
+            ctx.bezierCurveTo(cx - width / 2, cy + (height + topCurveHeight) / 2, cx, cy + (height + topCurveHeight) / 1.45, cx, cy + height);
+            ctx.bezierCurveTo(cx, cy + (height + topCurveHeight) / 1.45, cx + width / 2, cy + (height + topCurveHeight) / 2, cx + width / 2, cy + topCurveHeight);
+            ctx.bezierCurveTo(cx + width / 2, cy, cx, cy, cx, cy + topCurveHeight);
+            ctx.closePath();
+        }
+
+        function initScratchHeart() {
+            const w = scratchCanvas.width;
+            const h = scratchCanvas.height;
+
+            sCtx.clearRect(0, 0, w, h);
+            sCtx.save();
+
+            // Clip to symmetrical heart path
+            drawHeartPath(sCtx, w / 2, 12, w - 16, h - 22);
+            sCtx.clip();
+
+            // Metallic Gold Foil Gradient
+            const grad = sCtx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#b47b18');
+            grad.addColorStop(0.28, '#f3d06b');
+            grad.addColorStop(0.52, '#fff3b0');
+            grad.addColorStop(0.78, '#d4af37');
+            grad.addColorStop(1, '#8c5808');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, w, h);
+
+            // Fine Glitter Shimmer Particles
+            for (let i = 0; i < 400; i++) {
+                const gx = Math.random() * w;
+                const gy = Math.random() * h;
+                const radius = Math.random() * 1.7;
+                sCtx.fillStyle = Math.random() > 0.5 ? 'rgba(255, 255, 255, 0.65)' : 'rgba(120, 72, 10, 0.35)';
+                sCtx.beginPath();
+                sCtx.arc(gx, gy, radius, 0, Math.PI * 2);
+                sCtx.fill();
+            }
+
+            // Heart Border Outline
+            drawHeartPath(sCtx, w / 2, 12, w - 16, h - 22);
+            sCtx.lineWidth = 4;
+            sCtx.strokeStyle = '#78480a';
+            sCtx.stroke();
+
+            // Prompt Text inside the Heart
+            sCtx.fillStyle = '#3b2003';
+            sCtx.textAlign = 'center';
+            sCtx.font = 'bold 14px "Cinzel", serif';
+            sCtx.fillText('Scratch Here', w / 2, h / 2 - 8);
+            sCtx.font = '600 13px "Cormorant Garamond", serif';
+            sCtx.fillText('to Reveal Venue & Time', w / 2, h / 2 + 12);
+
+            sCtx.restore();
+        }
+
+        function getPointerPos(e) {
+            const rect = scratchCanvas.getBoundingClientRect();
+            const scaleX = scratchCanvas.width / rect.width;
+            const scaleY = scratchCanvas.height / rect.height;
+            let clientX, clientY;
+
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        function scratchAt(x, y) {
+            if (isRevealed) return;
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath();
+            sCtx.arc(x, y, 22, 0, Math.PI * 2);
+            sCtx.fill();
+        }
+
+        function checkScratchProgress() {
+            if (isRevealed) return;
+            const imageData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height);
+            const pixels = imageData.data;
+            let transparentPixels = 0;
+            const totalSampled = pixels.length / 16;
+
+            for (let i = 3; i < pixels.length; i += 16) {
+                if (pixels[i] === 0) {
+                    transparentPixels++;
+                }
+            }
+
+            if ((transparentPixels / totalSampled) > 0.70) {
+                isRevealed = true;
+                scratchCanvas.classList.add('faded-out');
+                const inst = document.getElementById('scratch-instruction');
+                inst.textContent = '🎉 We Look Forward to Welcoming You! 🎉';
+                inst.classList.remove('animate-pulse');
+                spawnCelebrationPetals();
+            }
+        }
+
+        scratchCanvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            const pos = getPointerPos(e);
+            scratchAt(pos.x, pos.y);
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            const pos = getPointerPos(e);
+            scratchAt(pos.x, pos.y);
+        });
+        window.addEventListener('mouseup', () => {
+            if (isDrawing) {
+                isDrawing = false;
+                checkScratchProgress();
+            }
+        });
+
+        scratchCanvas.addEventListener('touchstart', (e) => {
+            isDrawing = true;
+            const pos = getPointerPos(e);
+            scratchAt(pos.x, pos.y);
+        }, { passive: true });
+        scratchCanvas.addEventListener('touchmove', (e) => {
+            if (!isDrawing) return;
+            const pos = getPointerPos(e);
+            scratchAt(pos.x, pos.y);
+        }, { passive: true });
+        scratchCanvas.addEventListener('touchend', () => {
+            if (isDrawing) {
+                isDrawing = false;
+                checkScratchProgress();
+            }
+        });
+
+        // 3. Falling Golden & Rose Petals Animation System
+        const petalsCanvas = document.getElementById('petals-canvas');
+        const pCtx = petalsCanvas.getContext('2d');
+        let petals = [];
+
+        function resizePetalsCanvas() {
+            petalsCanvas.width = window.innerWidth;
+            petalsCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizePetalsCanvas);
+        resizePetalsCanvas();
+
+        class Petal {
+            constructor(burst = false) {
+                this.x = Math.random() * petalsCanvas.width;
+                this.y = burst ? (Math.random() * petalsCanvas.height * 0.4 - 50) : -20;
+                this.size = Math.random() * 7 + 5;
+                this.speedY = Math.random() * 1.6 + 0.9;
+                this.speedX = Math.random() * 1.4 - 0.7;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.05;
+                this.isGold = Math.random() > 0.35;
+                this.color = this.isGold 
+                    ? `rgba(212, 175, 55, ${Math.random() * 0.4 + 0.5})` 
+                    : `rgba(190, 24, 93, ${Math.random() * 0.35 + 0.45})`;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.5;
+                this.angle += this.spin;
+            }
+
+            draw() {
+                pCtx.save();
+                pCtx.translate(this.x, this.y);
+                pCtx.rotate(this.angle);
+                pCtx.fillStyle = this.color;
+                pCtx.beginPath();
+                if (this.isGold) {
+                    pCtx.moveTo(0, -this.size);
+                    pCtx.lineTo(this.size * 0.6, 0);
+                    pCtx.lineTo(0, this.size);
+                    pCtx.lineTo(-this.size * 0.6, 0);
+                } else {
+                    pCtx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                }
+                pCtx.closePath();
+                pCtx.fill();
+                pCtx.restore();
+            }
+        }
+
+        function spawnCelebrationPetals() {
+            for (let i = 0; i < 48; i++) {
+                petals.push(new Petal(true));
+            }
+        }
+
+        function animatePetals() {
+            pCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+
+            if (petals.length < 22 && Math.random() < 0.08) {
+                petals.push(new Petal(false));
+            }
+
+            for (let i = petals.length - 1; i >= 0; i--) {
+                petals[i].update();
+                petals[i].draw();
+                if (petals[i].y > petalsCanvas.height + 20) {
+                    petals.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animatePetals);
+        }
+
+        window.onload = function() {
+            initScratchHeart();
+            animatePetals();
+        };
+    </script>
+</body>
+</html>
